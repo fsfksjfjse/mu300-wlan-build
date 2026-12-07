@@ -36,10 +36,6 @@ jobs:
     runs-on: ubuntu-22.04
     timeout-minutes: 180
     env:
-      # 内核 5.4 用 clang-12 编译（上游 kernel/Dockerfile 也是）。
-      # Ubuntu 24.04 的 clang 18 会把 -warn-stack-size 传给 ld.lld，
-      # 5.4 的 vdso Makefile 不兼容。clang-12 装好后通过 PATH 优先。
-      MAKEFLAGS: ''
 
     steps:
       - name: 拉取本仓库
@@ -65,9 +61,13 @@ jobs:
       - name: 环境信息
         run: |
           echo "runner: $(uname -m) $(nproc) cores"
-          clang --version | head -1
-          ld.lld --version
+          echo "--- clang-12:"
+          clang-12 --version | head -1
+          echo "--- ld.lld-12:"
+          ld.lld-12 --version
+          echo "--- aarch64 gcc:"
           aarch64-linux-gnu-gcc --version | head -1
+          echo "--- 磁盘:"
           df -h / | tail -1
 
       - name: 拉取内核源码
