@@ -1,0 +1,195 @@
+name: build-sprd-wlan-combo
+
+# 只编译 sprd_wlan_combo.ko，不编整个内核镜像。
+#
+# 为什么不用上游 build-all.sh：它会跑完整 Image + ThinLTO + 全部模块，
+# 耗时长且容易 OOM。
+#
+# 步骤：
+#   1. 拉内核源码（pin 的 commit）
+#   2. olddefconfig + modules_prepare + make modules（生成 Module.symvers）
+#   3. 拉 wlan_combo 源码，打全部补丁（含 txc-reclaim）
+#   4. make M=... modules 只编这一个模块
+#
+# 依赖：wlan_combo 的 Kbuild 引用 ../wcn_bsp/kinclude/mu300_compat.h，
+#       所以模块树必须放在 <root>/modules/ 下，与 wcn_bsp 平级。
+
+on:
+  workflow_dispatch:
+    inputs:
+      patch_reclaim:
+        description: '是否打 txc-reclaim 补丁（修复 TX 完成回执丢失）'
+        required: false
+        default: 'true'
+        type: choice
+        options: ['true', 'false']
+
+env:
+  KERNEL_REPO: https://github.com/Enceka/android_kernel_zte_ums9620_mifi_u30air.git
+  KERNEL_REV: b50db5b6224c11db42a246e8fcdaad1e1d59f478
+  MODULES_REPO: https://github.com/realme-kernel-opensource/realme_C51_C53_Narzo-N53-AndroidT-kernel-source.git
+  MODULES_REV: 4381465ccaf87fcf3215b9cd42f4a685df40e5e0
+  SRC: ${{ github.workspace }}/src
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: 拉取本仓库
+        uses: actions/checkout@v4
+
+      - name: 安装依赖
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libssl-dev libelf-dev \
+            python3 cpio kmod rsync lz4 xz-utils file git curl \
+            clang lld llvm device-tree-compiler \
+            gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
+
+      - name: 环境信息
+        run: |
+          echo "runner: $(uname -m) $(nproc) cores"
+          clang --version | head -1
+          ld.lld --version
+          aarch64-linux-gnu-gcc --version | head -1
+          df -h / | tail -1
+
+      - name: 拉取内核源码
+        run: |
+          set -e
+          mkdir -p "$SRC"
+          git init -q "$SRC/zte-u30air"
+          git -C "$SRC/zte-u30air" remote add origin "$KERNEL_REPO"
+          git -C "$SRC/zte-u30air" fetch -q --depth 1 origin "$KERNEL_REV"
+          git -C "$SRC/zte-u30air" checkout -q FETCH_HEAD
+          echo "内核 commit: $(git -C "$SRC/zte-u30air" rev-parse HEAD)"
+          echo "-gb50db5b6224c" > "$SRC/zte-u30air/.scmversion"
+          du -sh "$SRC/zte-u30air"
+
+      - name: 拉取 realme wlan_combo 源码
+        run: |
+          set -e
+          M=kernel_modules/kernel5.4
+          git init -q "$SRC/realme"
+          git -C "$SRC/realme" remote add origin "$MODULES_REPO"
+          git -C "$SRC/realme" sparse-checkout init --cone
+          git -C "$SRC/realme" sparse-checkout set "$M/wcn/wlan/wlan_combo"
+          git -C "$SRC/realme" config extensions.partialClone origin
+          git -C "$SRC/realme" config remote.origin.promisor true
+          git -C "$SRC/realme" config remote.origin.partialclonefilter blob:none
+          git -C "$SRC/realme" fetch -q --depth 1 --filter=blob:none origin "$MODULES_REV"
+          git -C "$SRC/realme" checkout -q FETCH_HEAD
+          echo "模块 commit: $(git -C "$SRC/realme" rev-parse HEAD)"
+          ls "$SRC/realme/$M/wcn/wlan/wlan_combo" | head -10
+
+      - name: 准备内核配置
+        run: |
+          set -e
+          OUT="$SRC/out-linux"
+          mkdir -p "$OUT"
+          cd "$SRC/zte-u30air"
+          cp "$GITHUB_WORKSPACE/device.config" "$OUT/.config"
+          ./scripts/config --file "$OUT/.config" --enable THINLTO
+          KCONFIG_CONFIG="$OUT/.config" ./scripts/kconfig/merge_config.sh -m -O "$OUT" \
+            "$OUT/.config" "$GITHUB_WORKSPACE/mu300-linux.fragment" > /tmp/merge.log 2>&1 || {
+              echo "merge_config 失败:"; tail -20 /tmp/merge.log; exit 1; }
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld olddefconfig
+          echo "内核版本: $(cat $OUT/include/config/kernel.release 2>/dev/null || echo '(olddefconfig 后才有)')"
+
+      - name: modules_prepare
+        run: |
+          set -e
+          OUT="$SRC/out-linux"
+          cd "$SRC/zte-u30air"
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld -j$(nproc) modules_prepare
+          echo "modules_prepare 完成"
+
+      - name: 生成 Module.symvers
+        run: |
+          set -e
+          OUT="$SRC/out-linux"
+          cd "$SRC/zte-u30air"
+          echo "开始 make modules，这是最耗时的一步..."
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld -j$(nproc) modules 2>&1 | tail -40
+          echo "--- Module.symvers:"
+          ls -la "$OUT/Module.symvers"
+          wc -l "$OUT/Module.symvers"
+
+      - name: 准备模块树
+        run: |
+          set -e
+          mkdir -p "$SRC/modules"
+          cp -r "$GITHUB_WORKSPACE/wcn_bsp" "$SRC/modules/"
+          cp -r "$SRC/realme/kernel_modules/kernel5.4/wcn/wlan/wlan_combo" "$SRC/modules/sprd_wlan_combo"
+          echo "--- wcn_bsp/kinclude:"
+          ls "$SRC/modules/wcn_bsp/kinclude" | head -5
+          echo "--- sprd_wlan_combo:"
+          ls "$SRC/modules/sprd_wlan_combo" | head -10
+
+      - name: 打补丁
+        run: |
+          set -e
+          cd "$SRC/modules/sprd_wlan_combo"
+          P="$GITHUB_WORKSPACE/patches"
+          echo "=== 补丁清单:"
+          ls -1 "$P"/wlan_combo-*.patch
+          echo
+          for f in "$P"/wlan_combo-*.patch; do
+            case "$(basename $f)" in
+              *txc-reclaim*)
+                if [ "${{ inputs.patch_reclaim }}" != "true" ]; then
+                  echo "--- 跳过 $(basename $f)（未勾选）"; continue ;;
+                fi ;;
+            esac
+            echo "--- 应用 $(basename $f)"
+            patch -p1 -s -f < "$f" || { echo "!!! 失败: $f"; exit 1; }
+          done
+          echo "=== 全部补丁应用成功"
+
+      - name: 编译 sprd_wlan_combo.ko
+        run: |
+          set -e
+          OUT="$SRC/out-linux"
+          cd "$SRC/zte-u30air"
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld \
+            -j$(nproc) M="$SRC/modules/sprd_wlan_combo" modules 2>&1 | tail -50
+          echo
+          echo "=== 产物:"
+          ls -la "$SRC/modules/sprd_wlan_combo"/*.ko
+
+      - name: 后处理与校验
+        run: |
+          set -e
+          cd "$SRC/modules/sprd_wlan_combo"
+          llvm-strip --strip-debug -o sprd_wlan_combo.stripped.ko sprd_wlan_combo.ko
+          ls -la *.ko
+          echo
+          echo "=== vermagic:"
+          strings sprd_wlan_combo.stripped.ko | grep -E '^(vermagic|name)=' | head -3
+          echo
+          echo "=== md5:"
+          md5sum sprd_wlan_combo.stripped.ko sprd_wlan_combo.ko
+          echo
+          echo "=== 大小:"
+          stat -c '%n %s B' *.ko
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprd-wlan-combo-ko
+          path: |
+            src/modules/sprd_wlan_combo/sprd_wlan_combo.stripped.ko
+            src/modules/sprd_wlan_combo/sprd_wlan_combo.ko
+          retention-days: 30
+
+      - name: 失败时上传日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-logs
+          path: /tmp/merge.log
+          retention-days: 7
+          if-no-files-found: ignore
