@@ -182,13 +182,17 @@ jobs:
           ls -1 "$P"/wlan_combo-*.patch
           echo
           for f in "$P"/wlan_combo-*.patch; do
-            case "$(basename $f)" in
-              *txc-reclaim*)
-                if [ "${{ inputs.patch_reclaim }}" != "true" ]; then
-                  echo "--- 跳过 $(basename $f)（未勾选）"; continue ;;
-                fi ;;
-            esac
-            echo "--- 应用 $(basename $f)"
+            name=$(basename "$f")
+            # txc-reclaim 是可选项：没勾选就跳过
+            if [ "${{ inputs.patch_reclaim }}" != "true" ]; then
+              case "$name" in
+                *txc-reclaim*)
+                  echo "--- 跳过 $name（未勾选）"
+                  continue
+                  ;;
+              esac
+            fi
+            echo "--- 应用 $name"
             patch -p1 -s -f < "$f" || { echo "!!! 失败: $f"; exit 1; }
           done
           echo "=== 全部补丁应用成功"
