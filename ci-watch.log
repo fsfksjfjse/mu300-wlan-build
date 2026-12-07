@@ -1,5 +1,0 @@
-03:44:35 监控 run 47901945875（5 分钟间隔，最长 2 小时）
-03:44:36 job=completed/failure 当前步骤=-
-03:44:36 === 完成 conclusion=failure ===
-  失败: 9. 生成 Module.symvers
-03:44:36 监控结束
