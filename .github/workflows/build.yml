@@ -52,18 +52,32 @@ jobs:
             device-tree-compiler \
             clang-12 lld-12 llvm-12 \
             gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
+          # LLVM=1 让内核 Makefile 调用 llvm-ar / llvm-nm / llvm-objcopy /
+          # llvm-strip 等**无版本后缀**的工具名，而 22.04 只提供带 -12 的。
+          # 不建这些链接会在 make 阶段报 "/bin/sh: 1: llvm-ar: not found" (Error 127)。
+          for t in ar nm objcopy objdump strip ranlib readelf size; do
+            if [ -x "/usr/lib/llvm-12/bin/llvm-$t" ]; then
+              sudo ln -sf "/usr/lib/llvm-12/bin/llvm-$t" "/usr/local/bin/llvm-$t"
+            fi
+          done
+          # clang / ld.lld 同理
+          sudo ln -sf /usr/lib/llvm-12/bin/clang   /usr/local/bin/clang
+          sudo ln -sf /usr/lib/llvm-12/bin/ld.lld  /usr/local/bin/ld.lld
+          sudo ln -sf /usr/lib/llvm-12/bin/clang++ /usr/local/bin/clang++ 2>/dev/null || true
           echo "--- 版本确认:"
-          clang-12 --version | head -1
-          ld.lld-12 --version
+          clang --version | head -1
+          ld.lld --version
+          llvm-ar --version | head -1
+          llvm-nm --version | head -1
           aarch64-linux-gnu-gcc --version | head -1
 
       - name: 环境信息
         run: |
           echo "runner: $(uname -m) $(nproc) cores"
-          echo "--- clang-12:"
-          clang-12 --version | head -1
-          echo "--- ld.lld-12:"
-          ld.lld-12 --version
+          echo "--- clang:"
+          clang --version | head -1
+          echo "--- ld.lld:"
+          ld.lld --version
           echo "--- aarch64 gcc:"
           aarch64-linux-gnu-gcc --version | head -1
           echo "--- 磁盘:"
@@ -108,7 +122,7 @@ jobs:
           KCONFIG_CONFIG="$OUT/.config" ./scripts/kconfig/merge_config.sh -m -O "$OUT" \
             "$OUT/.config" "$GITHUB_WORKSPACE/mu300-linux.fragment" > /tmp/merge.log 2>&1 || {
               echo "merge_config 失败:"; tail -20 /tmp/merge.log; exit 1; }
-          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang-12 LD=ld.lld-12 olddefconfig
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld olddefconfig
           echo "内核版本: $(cat $OUT/include/config/kernel.release 2>/dev/null || echo '(olddefconfig 后才有)')"
 
       - name: modules_prepare
@@ -124,8 +138,8 @@ jobs:
             --disable CONFIG_VDSO \
             --disable CONFIG_COMPAT_VDSO \
             --disable CONFIG_ARM64_VDSO32 2>/dev/null || true
-          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang-12 LD=ld.lld-12 olddefconfig
-          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang-12 LD=ld.lld-12 -j$(nproc) modules_prepare
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld olddefconfig
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld -j$(nproc) modules_prepare
           echo "modules_prepare 完成"
 
       - name: 编译内核 Image + 生成 Module.symvers
@@ -138,7 +152,7 @@ jobs:
           # Image 阶段的依赖，报 "make[1]: *** [Makefile:1842: usr] Error 2"。
           # 上游跑的是 `$M Image modules`，这里照做。
           make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 \
-            CC=clang-12 LD=ld.lld-12 -j$(nproc) Image modules > /tmp/modules.log 2>&1 || {
+            CC=clang LD=ld.lld -j$(nproc) Image modules > /tmp/modules.log 2>&1 || {
               echo "!!! make Image modules 失败，最后 60 行:"
               tail -60 /tmp/modules.log
               echo "=== 所有 error 行:"
@@ -184,7 +198,7 @@ jobs:
           set -e
           OUT="$SRC/out-linux"
           cd "$SRC/zte-u30air"
-          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang-12 LD=ld.lld-12 \
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld \
             -j$(nproc) M="$SRC/modules/sprd_wlan_combo" modules 2>&1 | tail -50
           echo
           echo "=== 产物:"
@@ -194,7 +208,7 @@ jobs:
         run: |
           set -e
           cd "$SRC/modules/sprd_wlan_combo"
-          llvm-strip-12 --strip-debug -o sprd_wlan_combo.stripped.ko sprd_wlan_combo.ko
+          llvm-strip --strip-debug -o sprd_wlan_combo.stripped.ko sprd_wlan_combo.ko
           ls -la *.ko
           echo
           echo "=== vermagic:"
