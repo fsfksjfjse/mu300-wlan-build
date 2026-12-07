@@ -128,13 +128,22 @@ jobs:
           make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang-12 LD=ld.lld-12 -j$(nproc) modules_prepare
           echo "modules_prepare 完成"
 
-      - name: 生成 Module.symvers
+      - name: 编译内核 Image + 生成 Module.symvers
         run: |
-          set -e
           OUT="$SRC/out-linux"
           cd "$SRC/zte-u30air"
-          echo "开始 make modules，这是最耗时的一步..."
-          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang-12 LD=ld.lld-12 -j$(nproc) modules 2>&1 | tail -40
+          echo "开始 make Image modules（生成 Module.symvers，最耗时）..."
+          # 必须和上游 build-linux.sh 一样跑 `Image modules`：
+          # 单独 `make modules` 会触发 usr 目标（Makefile:1842）但缺少
+          # Image 阶段的依赖，报 "make[1]: *** [Makefile:1842: usr] Error 2"。
+          # 上游跑的是 `$M Image modules`，这里照做。
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 \
+            CC=clang-12 LD=ld.lld-12 -j$(nproc) Image modules > /tmp/modules.log 2>&1 || {
+              echo "!!! make Image modules 失败，最后 60 行:"
+              tail -60 /tmp/modules.log
+              echo "=== 所有 error 行:"
+              grep -iE 'error|Error [0-9]|No rule|undefined reference' /tmp/modules.log | tail -30
+              exit 1; }
           echo "--- Module.symvers:"
           ls -la "$OUT/Module.symvers"
           wc -l "$OUT/Module.symvers"
@@ -211,6 +220,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: failure-logs
-          path: /tmp/merge.log
+          path: |
+            /tmp/merge.log
+            /tmp/modules.log
           retention-days: 7
           if-no-files-found: ignore
