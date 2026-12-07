@@ -35,6 +35,11 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    env:
+      # 内核 5.4 用 clang-12 编译（上游 kernel/Dockerfile 也是）。
+      # Ubuntu 24.04 的 clang 18 会把 -warn-stack-size 传给 ld.lld，
+      # 5.4 的 vdso Makefile 不兼容。clang-12 装好后通过 PATH 优先。
+      MAKEFLAGS: ''
 
     steps:
       - name: 拉取本仓库
@@ -42,12 +47,38 @@ jobs:
 
       - name: 安装依赖
         run: |
+          set -e
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends \
             build-essential bc bison flex libssl-dev libelf-dev \
             python3 cpio kmod rsync lz4 xz-utils file git curl \
-            clang lld llvm device-tree-compiler \
+            device-tree-compiler \
             gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
+          # 内核 5.4 用 clang-12 编译（上游 kernel/Dockerfile 也是）。
+          # Ubuntu 24.04 自带的 clang 18 会把 -warn-stack-size 传给 ld.lld，
+          # 5.4 的 vdso Makefile 不兼容。这里装 clang-12 匹配。
+          # 24.04 源里没有 clang-12，从 llvm 官方源装。
+          if ! command -v clang-12 >/dev/null; then
+            wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/llvm.asc >/dev/null
+            echo "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-12 main" | \
+              sudo tee /etc/apt/sources.list.d/llvm12.list >/dev/null
+            sudo apt-get update -qq || true
+            sudo apt-get install -y --no-install-recommends \
+              clang-12 lld-12 llvm-12 || {
+                echo "clang-12 装不上，回退到系统 clang + 关 vdso"; }
+          fi
+          # 让 clang-12 成为默认 clang
+          if [ -x /usr/lib/llvm-12/bin/clang ]; then
+            sudo ln -sf /usr/lib/llvm-12/bin/clang /usr/local/bin/clang
+            sudo ln -sf /usr/lib/llvm-12/bin/ld.lld /usr/local/bin/ld.lld
+            sudo ln -sf /usr/lib/llvm-12/bin/llvm-strip /usr/local/bin/llvm-strip 2>/dev/null || true
+            sudo ln -sf /usr/lib/llvm-12/bin/llvm-nm /usr/local/bin/llvm-nm 2>/dev/null || true
+            sudo ln -sf /usr/lib/llvm-12/bin/llvm-objcopy /usr/local/bin/llvm-objcopy 2>/dev/null || true
+          fi
+          echo "--- 实际使用的版本:"
+          which clang ld.lld
+          clang --version | head -1
+          ld.lld --version
 
       - name: 环境信息
         run: |
@@ -104,6 +135,15 @@ jobs:
           set -e
           OUT="$SRC/out-linux"
           cd "$SRC/zte-u30air"
+          # 关闭 vdso：它是用户态辅助库，只有编完整内核 Image 才需要。
+          # 编译外部模块不需要它，而 Ubuntu 24.04 的 clang 18 会把
+          # -warn-stack-size 传给 ld.lld，旧内核（5.4）的 vdso Makefile
+          # 不兼容，报 "Unknown command line argument '-warn-stack-size=4096'"。
+          ./scripts/config --file "$OUT/.config" \
+            --disable CONFIG_VDSO \
+            --disable CONFIG_COMPAT_VDSO \
+            --disable CONFIG_ARM64_VDSO32 2>/dev/null || true
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld olddefconfig
           make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld -j$(nproc) modules_prepare
           echo "modules_prepare 完成"
 
