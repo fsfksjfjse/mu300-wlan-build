@@ -1,7 +1,7 @@
 src/
 *.ko
-*.o
-
-ci-watch.log
 *.log
-
+wcn_bsp/
+modules-6.18/
+fail-logs/
+fail2/

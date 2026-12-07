@@ -1,0 +1,198 @@
+name: build-618
+
+# 编译 6.18.60 内核的 sprd_wlan_combo.ko（设备实际运行的内核）。
+#
+# 与 build.yml 的区别：
+#   build.yml      编 5.4.254（Enceka 仓库），vermagic 与设备不匹配，只能作参考
+#   build-618.yml  编 6.18.60（kernel.org 官方源码 + MU300 port 补丁），可直接加载
+#
+# 6.18 的内核源码不是 GitHub 仓库，而是 kernel.org 的 linux-6.18.60.tar.xz，
+# 再叠加 upstream/port/install.py 与 upstream/patches/6.18/ 的移植补丁。
+#
+# 驱动源码来自 upstream/modules/（不是 realme 仓库），它自带 6.18 兼容层。
+
+on:
+  workflow_dispatch:
+    inputs:
+      patch_reclaim:
+        description: '是否打 txc-reclaim 补丁（可能因上游补丁改动而冲突）'
+        required: false
+        default: 'false'
+        type: choice
+        options: ['true', 'false']
+
+env:
+  KV: 6.18.60
+  SRC: ${{ github.workspace }}/src
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+
+    steps:
+      - name: 拉取本仓库
+        uses: actions/checkout@v4
+
+      - name: 安装依赖
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            build-essential bc bison flex libssl-dev libelf-dev \
+            python3 cpio kmod rsync lz4 xz-utils file git curl wget \
+            device-tree-compiler dwarves gpgv \
+            clang-12 lld-12 llvm-12 \
+            gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
+          # LLVM=1 需要无版本后缀的工具名
+          for t in ar nm objcopy objdump strip ranlib readelf size; do
+            [ -x "/usr/lib/llvm-12/bin/llvm-$t" ] && \
+              sudo ln -sf "/usr/lib/llvm-12/bin/llvm-$t" "/usr/local/bin/llvm-$t"
+          done
+          sudo ln -sf /usr/lib/llvm-12/bin/clang   /usr/local/bin/clang
+          sudo ln -sf /usr/lib/llvm-12/bin/ld.lld  /usr/local/bin/ld.lld
+          sudo ln -sf /usr/lib/llvm-12/bin/clang++ /usr/local/bin/clang++ 2>/dev/null || true
+          echo "--- 版本:"
+          clang --version | head -1
+          ld.lld --version
+          llvm-ar --version | head -1
+
+      - name: 下载 6.18 内核源码
+        run: |
+          set -e
+          mkdir -p "$SRC"
+          cd "$SRC"
+          BASE="https://cdn.kernel.org/pub/linux/kernel/v6.x"
+          echo "下载 linux-$KV.tar.xz ..."
+          curl -fsSL -o "linux-$KV.tar.xz" "$BASE/linux-$KV.tar.xz"
+          ls -lh "linux-$KV.tar.xz"
+          tar -xJf "linux-$KV.tar.xz"
+          rm -f "linux-$KV.tar.xz"
+          du -sh "$SRC/linux-$KV"
+          # 确认这是我们要的版本
+          head -5 "$SRC/linux-$KV/Makefile"
+
+      - name: 应用 MU300 移植补丁
+        run: |
+          set -e
+          cd "$SRC/linux-$KV"
+          echo "=== 运行 port/install.py"
+          python3 "$GITHUB_WORKSPACE/port/install.py" . 2>&1 | tail -30
+          echo
+          echo "=== 应用 patches/6.18"
+          for p in "$GITHUB_WORKSPACE"/patches-6.18/*.patch; do
+            echo "--- $(basename $p)"
+            patch -p1 -s -f < "$p" || { echo "!!! 失败: $p"; exit 1; }
+          done
+          echo "=== 移植完成"
+
+      - name: 准备配置
+        run: |
+          set -e
+          OUT="$SRC/out"
+          mkdir -p "$OUT"
+          cd "$SRC/linux-$KV"
+          # 6.18 用 mu300-mainline.config，不是 5.4 的 device.config
+          cp "$GITHUB_WORKSPACE/mu300-mainline.config" "$OUT/.config"
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 \
+            CC=clang LD=ld.lld olddefconfig
+          echo "内核版本: $(cat $OUT/include/config/kernel.release)"
+          # 确认是 6.18.60
+          grep -E '^CONFIG_LOCALVERSION' "$OUT/.config" || true
+
+      - name: 编译内核 Image + modules
+        run: |
+          OUT="$SRC/out"
+          cd "$SRC/linux-$KV"
+          echo "开始 make Image modules ..."
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 \
+            CC=clang LD=ld.lld -j$(nproc) Image modules > /tmp/kbuild.log 2>&1 || {
+              echo "!!! 失败，最后 60 行:"
+              tail -60 /tmp/kbuild.log
+              echo "=== error 行:"
+              grep -iE 'error|Error [0-9]|No rule|undefined' /tmp/kbuild.log | tail -30
+              exit 1; }
+          echo "--- 完成"
+          ls -la "$OUT/arch/arm64/boot/Image" 2>/dev/null || echo "(无 Image，不影响模块)"
+          ls -la "$OUT/Module.symvers"
+          wc -l "$OUT/Module.symvers"
+
+      - name: 准备模块树
+        run: |
+          set -e
+          mkdir -p "$SRC/modules"
+          cp -r "$GITHUB_WORKSPACE/modules-6.18/." "$SRC/modules/"
+          echo "--- 模块树:"
+          ls "$SRC/modules"
+          echo "--- wlan_combo 的 Kbuild 依赖检查:"
+          ls "$SRC/modules/wcn_bsp/kinclude/mu300_compat.h"
+
+      - name: 打 wlan_combo 补丁
+        run: |
+          set -e
+          cd "$SRC/modules/sprd_wlan_combo"
+          P="$GITHUB_WORKSPACE/patches"
+          for f in "$P"/wlan_combo-*.patch; do
+            name=$(basename "$f")
+            if [ "${{ inputs.patch_reclaim }}" != "true" ]; then
+              case "$name" in
+                *txc-reclaim*)
+                  echo "--- 跳过 $name（未勾选）"
+                  continue
+                  ;;
+              esac
+            fi
+            echo "--- 应用 $name"
+            patch -p1 -s -f < "$f" || { echo "!!! 失败: $f"; exit 1; }
+          done
+          echo "=== 补丁应用完成"
+
+      - name: 编译 sprd_wlan_combo.ko
+        run: |
+          OUT="$SRC/out"
+          cd "$SRC/linux-$KV"
+          echo "编译 sprd_wlan_combo ..."
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 \
+            CC=clang LD=ld.lld -j$(nproc) M="$SRC/modules/sprd_wlan_combo" modules \
+            > /tmp/wlan.log 2>&1 || {
+              echo "!!! 失败，最后 50 行:"
+              tail -50 /tmp/wlan.log
+              exit 1; }
+          echo "--- 产物:"
+          ls -la "$SRC/modules/sprd_wlan_combo"/*.ko
+
+      - name: 后处理与校验
+        run: |
+          set -e
+          cd "$SRC/modules/sprd_wlan_combo"
+          llvm-strip --strip-debug -o sprd_wlan_combo.stripped.ko sprd_wlan_combo.ko
+          ls -la *.ko
+          echo
+          echo "=== vermagic（必须是 6.18.60）:"
+          strings sprd_wlan_combo.stripped.ko | grep -E '^vermagic=' | head -1
+          echo
+          echo "=== md5:"
+          md5sum sprd_wlan_combo.stripped.ko
+          echo
+          echo "=== 大小（设备现有 1043800 B）:"
+          stat -c '%n %s B' *.ko
+
+      - name: 上传产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: sprd-wlan-combo-618
+          path: |
+            src/modules/sprd_wlan_combo/sprd_wlan_combo.stripped.ko
+            src/modules/sprd_wlan_combo/sprd_wlan_combo.ko
+          retention-days: 30
+
+      - name: 失败时上传日志
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-logs-618
+          path: |
+            /tmp/kbuild.log
+            /tmp/wlan.log
+          retention-days: 7
+          if-no-files-found: ignore
