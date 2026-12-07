@@ -33,7 +33,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     timeout-minutes: 180
     env:
       # 内核 5.4 用 clang-12 编译（上游 kernel/Dockerfile 也是）。
@@ -49,36 +49,18 @@ jobs:
         run: |
           set -e
           sudo apt-get update -qq
+          # ubuntu-22.04 自带 clang-12 / lld-12 / llvm-12，
+          # 正是内核 5.4 编译所用的版本（上游 kernel/Dockerfile 也是 clang-12）。
           sudo apt-get install -y --no-install-recommends \
             build-essential bc bison flex libssl-dev libelf-dev \
             python3 cpio kmod rsync lz4 xz-utils file git curl \
             device-tree-compiler \
+            clang-12 lld-12 llvm-12 \
             gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
-          # 内核 5.4 用 clang-12 编译（上游 kernel/Dockerfile 也是）。
-          # Ubuntu 24.04 自带的 clang 18 会把 -warn-stack-size 传给 ld.lld，
-          # 5.4 的 vdso Makefile 不兼容。这里装 clang-12 匹配。
-          # 24.04 源里没有 clang-12，从 llvm 官方源装。
-          if ! command -v clang-12 >/dev/null; then
-            wget -qO- https://apt.llvm.org/llvm-snapshot.gpg.key | sudo tee /etc/apt/trusted.gpg.d/llvm.asc >/dev/null
-            echo "deb http://apt.llvm.org/jammy/ llvm-toolchain-jammy-12 main" | \
-              sudo tee /etc/apt/sources.list.d/llvm12.list >/dev/null
-            sudo apt-get update -qq || true
-            sudo apt-get install -y --no-install-recommends \
-              clang-12 lld-12 llvm-12 || {
-                echo "clang-12 装不上，回退到系统 clang + 关 vdso"; }
-          fi
-          # 让 clang-12 成为默认 clang
-          if [ -x /usr/lib/llvm-12/bin/clang ]; then
-            sudo ln -sf /usr/lib/llvm-12/bin/clang /usr/local/bin/clang
-            sudo ln -sf /usr/lib/llvm-12/bin/ld.lld /usr/local/bin/ld.lld
-            sudo ln -sf /usr/lib/llvm-12/bin/llvm-strip /usr/local/bin/llvm-strip 2>/dev/null || true
-            sudo ln -sf /usr/lib/llvm-12/bin/llvm-nm /usr/local/bin/llvm-nm 2>/dev/null || true
-            sudo ln -sf /usr/lib/llvm-12/bin/llvm-objcopy /usr/local/bin/llvm-objcopy 2>/dev/null || true
-          fi
-          echo "--- 实际使用的版本:"
-          which clang ld.lld
-          clang --version | head -1
-          ld.lld --version
+          echo "--- 版本确认:"
+          clang-12 --version | head -1
+          ld.lld-12 --version
+          aarch64-linux-gnu-gcc --version | head -1
 
       - name: 环境信息
         run: |
@@ -127,7 +109,7 @@ jobs:
           KCONFIG_CONFIG="$OUT/.config" ./scripts/kconfig/merge_config.sh -m -O "$OUT" \
             "$OUT/.config" "$GITHUB_WORKSPACE/mu300-linux.fragment" > /tmp/merge.log 2>&1 || {
               echo "merge_config 失败:"; tail -20 /tmp/merge.log; exit 1; }
-          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld olddefconfig
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang-12 LD=ld.lld-12 olddefconfig
           echo "内核版本: $(cat $OUT/include/config/kernel.release 2>/dev/null || echo '(olddefconfig 后才有)')"
 
       - name: modules_prepare
@@ -143,8 +125,8 @@ jobs:
             --disable CONFIG_VDSO \
             --disable CONFIG_COMPAT_VDSO \
             --disable CONFIG_ARM64_VDSO32 2>/dev/null || true
-          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld olddefconfig
-          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld -j$(nproc) modules_prepare
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang-12 LD=ld.lld-12 olddefconfig
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang-12 LD=ld.lld-12 -j$(nproc) modules_prepare
           echo "modules_prepare 完成"
 
       - name: 生成 Module.symvers
@@ -153,7 +135,7 @@ jobs:
           OUT="$SRC/out-linux"
           cd "$SRC/zte-u30air"
           echo "开始 make modules，这是最耗时的一步..."
-          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld -j$(nproc) modules 2>&1 | tail -40
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang-12 LD=ld.lld-12 -j$(nproc) modules 2>&1 | tail -40
           echo "--- Module.symvers:"
           ls -la "$OUT/Module.symvers"
           wc -l "$OUT/Module.symvers"
@@ -194,7 +176,7 @@ jobs:
           set -e
           OUT="$SRC/out-linux"
           cd "$SRC/zte-u30air"
-          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang LD=ld.lld \
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 CC=clang-12 LD=ld.lld-12 \
             -j$(nproc) M="$SRC/modules/sprd_wlan_combo" modules 2>&1 | tail -50
           echo
           echo "=== 产物:"
@@ -204,7 +186,7 @@ jobs:
         run: |
           set -e
           cd "$SRC/modules/sprd_wlan_combo"
-          llvm-strip --strip-debug -o sprd_wlan_combo.stripped.ko sprd_wlan_combo.ko
+          llvm-strip-12 --strip-debug -o sprd_wlan_combo.stripped.ko sprd_wlan_combo.ko
           ls -la *.ko
           echo
           echo "=== vermagic:"
