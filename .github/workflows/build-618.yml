@@ -167,11 +167,38 @@ jobs:
           ls "$SRC/mod-build/sprd_wlan_combo" | head -8
 
 
+      - name: 先编译 wcn_bsp（wlan_combo 依赖它的符号）
+        run: |
+          O="$SRC/out"
+          # build-modules.sh L14 的 mods 列表里 wcn_bsp 排在 sprd_wlan_combo 前面：
+          # wlan_combo 用到 wcn_bsp 导出的 get_wcn_bus_ops / start_marlin /
+          # wcn_mu300_recover 等符号，必须先把 wcn_bsp 编出来并拿到它的
+          # Module.symvers，否则 modpost 报一堆 undefined。
+          make -C "$O" ARCH=arm64 M="$SRC/mod-build/wcn_bsp" \
+            -j$(nproc) modules > /tmp/wcnbsp.log 2>&1 || {
+            echo "!!! wcn_bsp 编译失败:"
+            grep -n -E ": (fatal )?error:|undefined|No such file|\*\*\*" -A2 /tmp/wcnbsp.log | head -40
+            echo "--- 末尾:"; tail -25 /tmp/wcnbsp.log
+            exit 1; }
+          echo "--- wcn_bsp 产物:"
+          ls -la "$SRC/mod-build/wcn_bsp"/*.ko 2>/dev/null || echo "(无 .ko，只有符号)"
+          echo "--- wcn_bsp Module.symvers:"
+          if [ -f "$SRC/mod-build/wcn_bsp/Module.symvers" ]; then
+            wc -l "$SRC/mod-build/wcn_bsp/Module.symvers"
+          else
+            echo "!!! wcn_bsp 没有生成 Module.symvers，wlan_combo 会缺符号"
+            exit 1
+          fi
+
       - name: 编译 sprd_wlan_combo.ko（照 build-modules.sh L58）
         run: |
           O="$SRC/out"
-          # 注意：官方是 make -C $O（不是 -C 源码树），M= 指向模块目录
+          EXTRA="$SRC/mod-build/wcn_bsp/Module.symvers"
+          echo "KBUILD_EXTRA_SYMBOLS=$EXTRA"
+          # 注意：官方是 make -C $O（不是 -C 源码树），M= 指向模块目录，
+          # 并用 KBUILD_EXTRA_SYMBOLS 传入依赖模块的符号表
           make -C "$O" ARCH=arm64 M="$SRC/mod-build/sprd_wlan_combo" \
+            KBUILD_EXTRA_SYMBOLS="$EXTRA" \
             -j$(nproc) modules > /tmp/wlan.log 2>&1 || {
             echo "!!! 编译失败:"
             grep -n -E ": (fatal )?error:|undefined|No such file|\*\*\*" -A2 /tmp/wlan.log | head -50
@@ -219,6 +246,7 @@ jobs:
             /tmp/olddef2.log
             /tmp/kbuild.log
             /tmp/kmod.log
+            /tmp/wcnbsp.log
             /tmp/wlan.log
           retention-days: 7
           if-no-files-found: ignore

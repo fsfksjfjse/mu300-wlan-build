@@ -1,0 +1,20 @@
+make[1]: Entering directory '/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/out'
+  GEN     Makefile
+.config:1788:warning: override: reassigning to symbol EPOLL
+.config:1789:warning: override: reassigning to symbol SIGNALFD
+.config:1790:warning: override: reassigning to symbol TIMERFD
+.config:1791:warning: override: reassigning to symbol EVENTFD
+.config:1795:warning: override: reassigning to symbol TMPFS
+.config:1798:warning: override: reassigning to symbol EXT4_FS_POSIX_ACL
+.config:1799:warning: override: reassigning to symbol EXT4_FS_SECURITY
+.config:1802:warning: override: reassigning to symbol VFAT_FS
+.config:1803:warning: override: reassigning to symbol NLS_CODEPAGE_437
+.config:1804:warning: override: reassigning to symbol NLS_ISO8859_1
+.config:1818:warning: override: reassigning to symbol MULTIUSER
+.config:1824:warning: override: reassigning to symbol RD_LZ4
+.config:1825:warning: override: reassigning to symbol BLK_DEV_INITRD
+.config:2033:warning: override: reassigning to symbol RTC_CLASS
+#
+# configuration written to .config
+#
+make[1]: Leaving directory '/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/out'
