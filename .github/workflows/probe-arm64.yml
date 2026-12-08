@@ -1,0 +1,11 @@
+name: probe-arm64
+on:
+  workflow_dispatch:
+jobs:
+  probe:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - run: |
+          echo "arch=$(uname -m) cores=$(nproc)"
+          gcc --version | head -1
+          clang --version 2>/dev/null | head -1 || echo "no clang"
