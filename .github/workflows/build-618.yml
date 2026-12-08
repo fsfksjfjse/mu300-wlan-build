@@ -92,12 +92,22 @@ jobs:
           OUT="$SRC/out"
           mkdir -p "$OUT"
           cd "$SRC/linux-$KV"
-          # 6.18 用 mu300-mainline.config，不是 5.4 的 device.config
-          cp "$GITHUB_WORKSPACE/mu300-mainline.config" "$OUT/.config"
+          # 照上游 build.sh 的做法：先 allnoconfig 打底，再 merge_config 叠加
+          # mu300-mainline.config。直接 cp 配置文件会缺依赖，olddefconfig 报错。
           make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 \
-            CC=clang LD=ld.lld olddefconfig
+            CC=clang LD=ld.lld allnoconfig > /tmp/allno.log 2>&1 || {
+              echo "!!! allnoconfig 失败:"; tail -30 /tmp/allno.log; exit 1; }
+          ./scripts/kconfig/merge_config.sh -m -O "$OUT" "$OUT/.config" \
+            "$GITHUB_WORKSPACE/mu300-mainline.config" > /tmp/merge618.log 2>&1 || {
+              echo "!!! merge_config 失败:"; tail -30 /tmp/merge618.log; exit 1; }
+          # NFSv4.2 在 6.18 需要单独的 v4.1 开关
+          if grep -q '^config NFS_V4_1$' fs/nfs/Kconfig; then
+            ./scripts/config --file "$OUT/.config" --enable NFS_V4_1
+          fi
+          make O="$OUT" ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- LLVM=1 LLVM_IAS=1 \
+            CC=clang LD=ld.lld olddefconfig > /tmp/olddef.log 2>&1 || {
+              echo "!!! olddefconfig 失败:"; tail -40 /tmp/olddef.log; exit 1; }
           echo "内核版本: $(cat $OUT/include/config/kernel.release)"
-          # 确认是 6.18.60
           grep -E '^CONFIG_LOCALVERSION' "$OUT/.config" || true
 
       - name: 编译内核 Image + modules
@@ -194,5 +204,8 @@ jobs:
           path: |
             /tmp/kbuild.log
             /tmp/wlan.log
+            /tmp/allno.log
+            /tmp/merge618.log
+            /tmp/olddef.log
           retention-days: 7
           if-no-files-found: ignore
