@@ -1525,8 +1525,13 @@ int sc2355_tx_free_pcie_data(unsigned char *data, int len)
 		pcie_addr -= 0x10;	//Workaround for HW issue
 
 		pr_debug("%s: pcie_addr=0x%lx", __func__, pcie_addr);
+#if defined(MORE_DEBUG)
 		if (!sprd_tx_free_txc_msg(tx_mgmt, pcie_addr, &tx_start_time))
 			reclaimed++;
+#else
+		if (!sprd_tx_free_txc_msg(tx_mgmt, pcie_addr, NULL))
+			reclaimed++;
+#endif
 	}
 
 	/* Credit and wakeups describe buffers already returned to the pool, not

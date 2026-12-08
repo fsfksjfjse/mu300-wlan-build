@@ -1,0 +1,451 @@
+make: Entering directory '/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/out'
+make[1]: Entering directory '/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/mod-build/sprd_wlan_combo'
+  CC [M]  common/sprd_wlan.o
+  CC [M]  common/cfg80211.o
+  CC [M]  common/debug.o
+  CC [M]  common/delay_work.o
+common/cfg80211.c:359:22: warning: no previous prototype for ‘sprd_cfg80211_add_iface’ [-Wmissing-prototypes]
+  359 | struct wireless_dev *sprd_cfg80211_add_iface(struct wiphy *wiphy,
+      |                      ^~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:370:5: warning: no previous prototype for ‘sprd_cfg80211_del_iface’ [-Wmissing-prototypes]
+  370 | int sprd_cfg80211_del_iface(struct wiphy *wiphy, struct wireless_dev *wdev)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:461:5: warning: no previous prototype for ‘sprd_cfg80211_add_key’ [-Wmissing-prototypes]
+  461 | int sprd_cfg80211_add_key(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:491:5: warning: no previous prototype for ‘sprd_cfg80211_del_key’ [-Wmissing-prototypes]
+  491 | int sprd_cfg80211_del_key(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:523:5: warning: no previous prototype for ‘sprd_cfg80211_set_default_key’ [-Wmissing-prototypes]
+  523 | int sprd_cfg80211_set_default_key(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:542:5: warning: no previous prototype for ‘sprd_cfg80211_set_default_mgmt_key’ [-Wmissing-prototypes]
+  542 | int sprd_cfg80211_set_default_mgmt_key(struct wiphy *wiphy,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:552:5: warning: no previous prototype for ‘sprd_cfg80211_start_ap’ [-Wmissing-prototypes]
+  552 | int sprd_cfg80211_start_ap(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:646:5: warning: no previous prototype for ‘sprd_cfg80211_change_beacon’ [-Wmissing-prototypes]
+  646 | int sprd_cfg80211_change_beacon(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:657:5: warning: no previous prototype for ‘sprd_cfg80211_stop_ap’ [-Wmissing-prototypes]
+  657 | int sprd_cfg80211_stop_ap(struct wiphy *wiphy, struct net_device *ndev, unsigned int link_id)
+      |     ^~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:669:5: warning: no previous prototype for ‘sprd_cfg80211_add_station’ [-Wmissing-prototypes]
+  669 | int sprd_cfg80211_add_station(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:695:5: warning: no previous prototype for ‘sprd_cfg80211_del_station’ [-Wmissing-prototypes]
+  695 | int sprd_cfg80211_del_station(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:716:5: warning: no previous prototype for ‘sprd_cfg80211_change_station’ [-Wmissing-prototypes]
+  716 | int sprd_cfg80211_change_station(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:741:5: warning: no previous prototype for ‘sprd_cfg80211_get_station’ [-Wmissing-prototypes]
+  741 | int sprd_cfg80211_get_station(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:851:5: warning: no previous prototype for ‘sprd_cfg80211_set_channel’ [-Wmissing-prototypes]
+  851 | int sprd_cfg80211_set_channel(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:869:5: warning: no previous prototype for ‘sprd_cfg80211_disconnect’ [-Wmissing-prototypes]
+  869 | int sprd_cfg80211_disconnect(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:889:5: warning: no previous prototype for ‘sprd_cfg80211_connect’ [-Wmissing-prototypes]
+  889 | int sprd_cfg80211_connect(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1106:5: warning: no previous prototype for ‘sprd_cfg80211_set_wiphy_params’ [-Wmissing-prototypes]
+ 1106 | int sprd_cfg80211_set_wiphy_params(struct wiphy *wiphy, int radio_idx, u32 changed)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1120:5: warning: no previous prototype for ‘sprd_cfg80211_dump_survey’ [-Wmissing-prototypes]
+ 1120 | int sprd_cfg80211_dump_survey(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1128:5: warning: no previous prototype for ‘sprd_cfg80211_set_pmksa’ [-Wmissing-prototypes]
+ 1128 | int sprd_cfg80211_set_pmksa(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1139:5: warning: no previous prototype for ‘sprd_cfg80211_del_pmksa’ [-Wmissing-prototypes]
+ 1139 | int sprd_cfg80211_del_pmksa(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1150:5: warning: no previous prototype for ‘sprd_cfg80211_flush_pmksa’ [-Wmissing-prototypes]
+ 1150 | int sprd_cfg80211_flush_pmksa(struct wiphy *wiphy, struct net_device *ndev)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1160:5: warning: no previous prototype for ‘sprd_cfg80211_remain_on_channel’ [-Wmissing-prototypes]
+ 1160 | int sprd_cfg80211_remain_on_channel(struct wiphy *wiphy,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1185:5: warning: no previous prototype for ‘sprd_cfg80211_cancel_remain_on_channel’ [-Wmissing-prototypes]
+ 1185 | int sprd_cfg80211_cancel_remain_on_channel(struct wiphy *wiphy,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1196:5: warning: no previous prototype for ‘sprd_cfg80211_mgmt_tx’ [-Wmissing-prototypes]
+ 1196 | int sprd_cfg80211_mgmt_tx(struct wiphy *wiphy, struct wireless_dev *wdev,
+      |     ^~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1250:6: warning: no previous prototype for ‘sprd_cfg80211_mgmt_frame_register’ [-Wmissing-prototypes]
+ 1250 | void sprd_cfg80211_mgmt_frame_register(struct wiphy *wiphy,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1335:5: warning: no previous prototype for ‘sprd_cfg80211_set_power_mgmt’ [-Wmissing-prototypes]
+ 1335 | int sprd_cfg80211_set_power_mgmt(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1346:5: warning: no previous prototype for ‘sprd_cfg80211_set_cqm_rssi_config’ [-Wmissing-prototypes]
+ 1346 | int sprd_cfg80211_set_cqm_rssi_config(struct wiphy *wiphy,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1374:5: warning: no previous prototype for ‘sprd_cfg80211_start_p2p_device’ [-Wmissing-prototypes]
+ 1374 | int sprd_cfg80211_start_p2p_device(struct wiphy *wiphy,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1392:6: warning: no previous prototype for ‘sprd_cfg80211_stop_p2p_device’ [-Wmissing-prototypes]
+ 1392 | void sprd_cfg80211_stop_p2p_device(struct wiphy *wiphy,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1419:5: warning: no previous prototype for ‘sprd_cfg80211_set_mac_acl’ [-Wmissing-prototypes]
+ 1419 | int sprd_cfg80211_set_mac_acl(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1469:5: warning: no previous prototype for ‘sprd_cfg80211_update_ft_ies’ [-Wmissing-prototypes]
+ 1469 | int sprd_cfg80211_update_ft_ies(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1481:5: warning: no previous prototype for ‘sprd_cfg80211_set_qos_map’ [-Wmissing-prototypes]
+ 1481 | int sprd_cfg80211_set_qos_map(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1491:5: warning: no previous prototype for ‘sprd_cfg80211_add_tx_ts’ [-Wmissing-prototypes]
+ 1491 | int sprd_cfg80211_add_tx_ts(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c:1503:5: warning: no previous prototype for ‘sprd_cfg80211_del_tx_ts’ [-Wmissing-prototypes]
+ 1503 | int sprd_cfg80211_del_tx_ts(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~
+common/cfg80211.c: In function ‘sprd_init_fw’:
+common/cfg80211.c:1550:21: warning: assignment discards ‘const’ qualifier from pointer target type [-Wdiscarded-qualifiers]
+ 1550 |                 mac = vif->ndev->dev_addr;
+      |                     ^
+common/cfg80211.c: At top level:
+common/cfg80211.c:1790:6: warning: no previous prototype for ‘sprd_timer_scan_timeout’ [-Wmissing-prototypes]
+ 1790 | void sprd_timer_scan_timeout(struct timer_list *t)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+  CC [M]  common/iface.o
+  CC [M]  common/msg.o
+  CC [M]  common/npi.o
+  CC [M]  common/report.o
+In file included from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/asm-generic/bug.h:22,
+                 from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/arch/arm64/include/asm/bug.h:26,
+                 from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/bug.h:5,
+                 from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/alloc_tag.h:8,
+                 from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/vmalloc.h:5,
+                 from ./././../wcn_bsp/kinclude/mu300_compat.h:7,
+                 from <command-line>:
+common/iface.c: In function ‘sprd_netif_rx’:
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/kern_levels.h:5:25: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long unsigned int’ [-Wformat=]
+    5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
+      |                         ^~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:484:25: note: in definition of macro ‘printk_index_wrap’
+  484 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:585:9: note: in expansion of macro ‘printk’
+  585 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/kern_levels.h:14:25: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO       KERN_SOH "6"    /* informational */
+      |                         ^~~~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:585:16: note: in expansion of macro ‘KERN_INFO’
+  585 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |                ^~~~~~~~~
+common/iface.c:562:17: note: in expansion of macro ‘pr_info’
+  562 |                 pr_info("sniffer data cnt: %d\n", vif->priv->monitor_data_cnt++);
+      |                 ^~~~~~~
+common/iface.c: In function ‘sprd_rx_monitor_process’:
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/kern_levels.h:5:25: warning: format ‘%d’ expects argument of type ‘int’, but argument 2 has type ‘long unsigned int’ [-Wformat=]
+    5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
+      |                         ^~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:484:25: note: in definition of macro ‘printk_index_wrap’
+  484 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:585:9: note: in expansion of macro ‘printk’
+  585 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/kern_levels.h:14:25: note: in expansion of macro ‘KERN_SOH’
+   14 | #define KERN_INFO       KERN_SOH "6"    /* informational */
+      |                         ^~~~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:585:16: note: in expansion of macro ‘KERN_INFO’
+  585 |         printk(KERN_INFO pr_fmt(fmt), ##__VA_ARGS__)
+      |                ^~~~~~~~~
+common/iface.c:622:9: note: in expansion of macro ‘pr_info’
+  622 |         pr_info("sniffer mgmt frame cnt: %d\n", vif->priv->monitor_mgmt_cnt++);
+      |         ^~~~~~~
+common/iface.c: In function ‘iface_priv_cmd’:
+common/iface.c:799: warning: "MAC_ADDR_STR_LEN" redefined
+  799 |         #define MAC_ADDR_STR_LEN strlen("00:11:22:33:44:55")
+      | 
+In file included from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/etherdevice.h:20,
+                 from ./././../wcn_bsp/kinclude/mu300_compat.h:58:
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/if_ether.h:23: note: this is the location of the previous definition
+   23 | #define MAC_ADDR_STR_LEN (3 * ETH_ALEN - 1)
+      | 
+  CC [M]  common/tdls.o
+  CC [M]  sc2355/acs.o
+common/report.c:23:6: warning: no previous prototype for ‘sprd_report_scan_done’ [-Wmissing-prototypes]
+   23 | void sprd_report_scan_done(struct sprd_vif *vif, bool abort)
+      |      ^~~~~~~~~~~~~~~~~~~~~
+common/report.c:55:6: warning: no previous prototype for ‘sprd_report_sched_scan_done’ [-Wmissing-prototypes]
+   55 | void sprd_report_sched_scan_done(struct sprd_vif *vif, bool abort)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/report.c:102:6: warning: no previous prototype for ‘sprd_report_softap’ [-Wmissing-prototypes]
+  102 | void sprd_report_softap(struct sprd_vif *vif, u8 is_connect, u8 *addr,
+      |      ^~~~~~~~~~~~~~~~~~
+common/report.c:143:6: warning: no previous prototype for ‘sprd_report_connection’ [-Wmissing-prototypes]
+  143 | void sprd_report_connection(struct sprd_vif *vif,
+      |      ^~~~~~~~~~~~~~~~~~~~~~
+common/report.c:325:6: warning: no previous prototype for ‘sprd_report_disconnection’ [-Wmissing-prototypes]
+  325 | void sprd_report_disconnection(struct sprd_vif *vif, u16 reason_code)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+common/report.c:367:6: warning: no previous prototype for ‘sprd_report_mic_failure’ [-Wmissing-prototypes]
+  367 | void sprd_report_mic_failure(struct sprd_vif *vif, u8 is_mcast, u8 key_id)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+common/report.c:380:6: warning: no previous prototype for ‘sprd_report_remain_on_channel_expired’ [-Wmissing-prototypes]
+  380 | void sprd_report_remain_on_channel_expired(struct sprd_vif *vif)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+common/report.c:389:6: warning: no previous prototype for ‘sprd_report_mgmt_tx_status’ [-Wmissing-prototypes]
+  389 | void sprd_report_mgmt_tx_status(struct sprd_vif *vif, u64 cookie,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+common/report.c:398:6: warning: no previous prototype for ‘sprd_report_mgmt’ [-Wmissing-prototypes]
+  398 | void sprd_report_mgmt(struct sprd_vif *vif, u8 chan, const u8 *buf, size_t len)
+      |      ^~~~~~~~~~~~~~~~
+common/report.c:416:6: warning: no previous prototype for ‘sprd_report_mgmt_deauth’ [-Wmissing-prototypes]
+  416 | void sprd_report_mgmt_deauth(struct sprd_vif *vif, const u8 *buf, size_t len)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+common/report.c:434:6: warning: no previous prototype for ‘sprd_report_mgmt_disassoc’ [-Wmissing-prototypes]
+  434 | void sprd_report_mgmt_disassoc(struct sprd_vif *vif, const u8 *buf, size_t len)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~
+common/report.c:452:6: warning: no previous prototype for ‘sprd_report_cqm’ [-Wmissing-prototypes]
+  452 | void sprd_report_cqm(struct sprd_vif *vif, u8 rssi_event)
+      |      ^~~~~~~~~~~~~~~
+  CC [M]  sc2355/api_version.o
+  CC [M]  sc2355/cmdevt.o
+  CC [M]  sc2355/defrag.o
+  CC [M]  sc2355/hw_param.o
+In file included from sc2355/cmdevt.c:32:
+sc2355/tx.h:193:1: note: offset of packed bit-field ‘seq_num’ has changed in GCC 4.4
+  193 | } __packed;
+      | ^
+sc2355/cmdevt.c:206:5: warning: no previous prototype for ‘cmdevt_report_ip_addr’ [-Wmissing-prototypes]
+  206 | int cmdevt_report_ip_addr(struct sprd_vif *vif, u8 *data, u16 len)
+      |     ^~~~~~~~~~~~~~~~~~~~~
+sc2355/cmdevt.c:1034:5: warning: no previous prototype for ‘sc2355_get_gscan_channel_list’ [-Wmissing-prototypes]
+ 1034 | int sc2355_get_gscan_channel_list(struct sprd_priv *priv, struct sprd_vif *vif,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+sc2355/cmdevt.c:1070:5: warning: no previous prototype for ‘sc2355_set_gscan_bssid_blacklist’ [-Wmissing-prototypes]
+ 1070 | int sc2355_set_gscan_bssid_blacklist(struct sprd_priv *priv,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+sc2355/cmdevt.c:1158:5: warning: no previous prototype for ‘sc2355_cmd_req_lte_concur’ [-Wmissing-prototypes]
+ 1158 | int sc2355_cmd_req_lte_concur(struct sprd_priv *priv, struct sprd_vif *vif,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~
+sc2355/cmdevt.c: In function ‘sc2355_do_delay_work’:
+sc2355/cmdevt.c:3142:24: warning: unused variable ‘data’ [-Wunused-variable]
+ 3142 |         unsigned char *data = NULL;
+      |                        ^~~~
+sc2355/cmdevt.c:3231:17: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 3231 |                 sprd_wifi_adaptive_work(vif->priv, vif);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+sc2355/cmdevt.c:3232:9: note: here
+ 3232 |         default:
+      |         ^~~~~~~
+  CC [M]  sc2355/init.o
+  CC [M]  sc2355/mm.o
+In file included from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/asm-generic/bug.h:22,
+                 from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/arch/arm64/include/asm/bug.h:26,
+                 from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/bug.h:5,
+                 from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/alloc_tag.h:8,
+                 from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/vmalloc.h:5,
+                 from ./././../wcn_bsp/kinclude/mu300_compat.h:7,
+                 from <command-line>:
+sc2355/hw_param.c: In function ‘hw_param_nvm_get_cmd_par’:
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/kern_levels.h:5:25: warning: format ‘%d’ expects argument of type ‘int’, but argument 3 has type ‘long unsigned int’ [-Wformat=]
+    5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
+      |                         ^~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:484:25: note: in definition of macro ‘printk_index_wrap’
+  484 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:555:9: note: in expansion of macro ‘printk’
+  555 |         printk(KERN_ERR pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/kern_levels.h:11:25: note: in expansion of macro ‘KERN_SOH’
+   11 | #define KERN_ERR        KERN_SOH "3"    /* error conditions */
+      |                         ^~~~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:555:16: note: in expansion of macro ‘KERN_ERR’
+  555 |         printk(KERN_ERR pr_fmt(fmt), ##__VA_ARGS__)
+      |                ^~~~~~~~
+sc2355/hw_param.c:344:9: note: in expansion of macro ‘pr_err’
+  344 |         pr_err("too long str : %s..., max strlen is %d\n", tmp, sizeof(tmp) - 1);
+      |         ^~~~~~
+sc2355/hw_param.c: At top level:
+sc2355/hw_param.c:447:14: warning: function declaration isn’t a prototype [-Wstrict-prototypes]
+  447 | static char *get_project_name()
+      |              ^~~~~~~~~~~~~~~~
+  CC [M]  sc2355/qos.o
+In file included from sc2355/txrx.h:16,
+                 from sc2355/init.c:20:
+sc2355/tx.h:193:1: note: offset of packed bit-field ‘seq_num’ has changed in GCC 4.4
+  193 | } __packed;
+      | ^
+sc2355/init.c:435:5: warning: no previous prototype for ‘sc2355_set_rekey’ [-Wmissing-prototypes]
+  435 | int sc2355_set_rekey(struct wiphy *wiphy, struct net_device *ndev,
+      |     ^~~~~~~~~~~~~~~~
+sc2355/init.c:444:6: warning: no previous prototype for ‘sc2355_ops_update’ [-Wmissing-prototypes]
+  444 | void sc2355_ops_update(struct cfg80211_ops *ops)
+      |      ^~~~~~~~~~~~~~~~~
+  CC [M]  sc2355/reorder.o
+sc2355/mm.c:280:5: warning: no previous prototype for ‘mm_buffer_relink’ [-Wmissing-prototypes]
+  280 | int mm_buffer_relink(struct mem_mgmt *mm_entry,
+      |     ^~~~~~~~~~~~~~~~
+  CC [M]  sc2355/rx.o
+sc2355/qos.c:107:14: warning: no previous prototype for ‘priority_map_to_qos_index’ [-Wmissing-prototypes]
+  107 | unsigned int priority_map_to_qos_index(int priority)
+      |              ^~~~~~~~~~~~~~~~~~~~~~~~~
+sc2355/qos.c:148:14: warning: no previous prototype for ‘qos_match_q’ [-Wmissing-prototypes]
+  148 | unsigned int qos_match_q(void *skb, int data_offset)
+      |              ^~~~~~~~~~~
+sc2355/qos.c:185:11: warning: no previous prototype for ‘get_wmm_ie’ [-Wmissing-prototypes]
+  185 | const u8 *get_wmm_ie(u8 *res, u16 ie_len, u8 ie, uint oui, uint oui_type)
+      |           ^~~~~~~~~~
+  CC [M]  sc2355/scan.o
+  CC [M]  sc2355/tcp_ack.o
+In file included from sc2355/txrx.h:16,
+                 from sc2355/rx.c:26:
+sc2355/tx.h:193:1: note: offset of packed bit-field ‘seq_num’ has changed in GCC 4.4
+  193 | } __packed;
+      | ^
+sc2355/rx.c:124:5: warning: no previous prototype for ‘sprd_rx_defragment_attack_check’ [-Wmissing-prototypes]
+  124 | int sprd_rx_defragment_attack_check(struct sprd_priv *priv, struct sk_buff *skb)
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+  CC [M]  sc2355/tx.o
+  CC [M]  sc2355/fcc.o
+sc2355/tcp_ack.c:373:6: warning: no previous prototype for ‘sc2355_tcp_ack_filter_rx’ [-Wmissing-prototypes]
+  373 | void sc2355_tcp_ack_filter_rx(struct sprd_priv *priv, unsigned char *buf,
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~
+sc2355/tcp_ack.c:398:5: warning: no previous prototype for ‘sc2355_tcp_ack_filter_send’ [-Wmissing-prototypes]
+  398 | int sc2355_tcp_ack_filter_send(struct sprd_priv *priv, struct sprd_msg *msg,
+      |     ^~~~~~~~~~~~~~~~~~~~~~~~~~
+sc2355/tcp_ack.c:466:6: warning: no previous prototype for ‘sc2355_tcp_ack_move_msg’ [-Wmissing-prototypes]
+  466 | void sc2355_tcp_ack_move_msg(struct sprd_priv *priv, struct sprd_msg *msg)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+sc2355/tcp_ack.c:487:6: warning: no previous prototype for ‘sc2355_tcp_ack_init’ [-Wmissing-prototypes]
+  487 | void sc2355_tcp_ack_init(struct sprd_priv *priv)
+      |      ^~~~~~~~~~~~~~~~~~~
+sc2355/tcp_ack.c:513:6: warning: no previous prototype for ‘sc2355_tcp_ack_deinit’ [-Wmissing-prototypes]
+  513 | void sc2355_tcp_ack_deinit(struct sprd_priv *priv)
+      |      ^~~~~~~~~~~~~~~~~~~~~
+  CC [M]  sc2355/vendor.o
+  CC [M]  sc2355/nan.o
+In file included from sc2355/tx.c:19:
+sc2355/tx.h:193:1: note: offset of packed bit-field ‘seq_num’ has changed in GCC 4.4
+  193 | } __packed;
+      | ^
+sc2355/tx.c:1339:14: warning: no previous prototype for ‘sc2355_queue_is_empty’ [-Wmissing-prototypes]
+ 1339 | unsigned int sc2355_queue_is_empty(struct tx_mgmt *tx_mgmt, enum sprd_mode mode)
+      |              ^~~~~~~~~~~~~~~~~~~~~
+sc2355/fcc.c:11102:7: warning: no previous prototype for ‘get_project_name_fcc’ [-Wmissing-prototypes]
+11102 | char *get_project_name_fcc(void)
+      |       ^~~~~~~~~~~~~~~~~~~~
+  CC [M]  sc2355/rtt.o
+  CC [M]  sc2355/sdio.o
+  CC [M]  sc2355/pcie.o
+In file included from sc2355/sdio.c:25:
+sc2355/tx.h:193:1: note: offset of packed bit-field ‘seq_num’ has changed in GCC 4.4
+  193 | } __packed;
+      | ^
+sc2355/sdio.c:1539:6: warning: no previous prototype for ‘sc2355_sdio_throughput_static_init’ [-Wmissing-prototypes]
+ 1539 | void sc2355_sdio_throughput_static_init(void)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+sc2355/sdio.c:1558:6: warning: no previous prototype for ‘sc2355_sdio_throughput_static_deinit’ [-Wmissing-prototypes]
+ 1558 | void sc2355_sdio_throughput_static_deinit(void)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+sc2355/sdio.c:1567:6: warning: no previous prototype for ‘sc2355_sdio_throughput_ctl_core_pd’ [-Wmissing-prototypes]
+ 1567 | void sc2355_sdio_throughput_ctl_core_pd(unsigned int len)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+sc2355/sdio.c:1615:5: warning: no previous prototype for ‘sc2355_sdio_init’ [-Wmissing-prototypes]
+ 1615 | int sc2355_sdio_init(struct sprd_hif *hif)
+      |     ^~~~~~~~~~~~~~~~
+sc2355/sdio.c:1690:6: warning: no previous prototype for ‘sc2355_sdio_deinit’ [-Wmissing-prototypes]
+ 1690 | void sc2355_sdio_deinit(struct sprd_hif *hif)
+      |      ^~~~~~~~~~~~~~~~~~
+sc2355/sdio.c:1719:5: warning: no previous prototype for ‘sc2355_sdio_probe’ [-Wmissing-prototypes]
+ 1719 | int sc2355_sdio_probe(struct platform_device *pdev)
+      |     ^~~~~~~~~~~~~~~~~
+  CC [M]  sc2355/pcie_buf.o
+In file included from sc2355/pcie.c:24:
+sc2355/tx.h:193:1: note: offset of packed bit-field ‘seq_num’ has changed in GCC 4.4
+  193 | } __packed;
+      | ^
+In file included from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/asm-generic/bug.h:22,
+                 from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/arch/arm64/include/asm/bug.h:26,
+                 from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/bug.h:5,
+                 from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/alloc_tag.h:8,
+                 from /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/vmalloc.h:5,
+                 from ./././../wcn_bsp/kinclude/mu300_compat.h:7,
+                 from <command-line>:
+sc2355/pcie.c: In function ‘sc2355_tx_free_pcie_data’:
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/kern_levels.h:5:25: warning: format ‘%x’ expects argument of type ‘unsigned int’, but argument 3 has type ‘unsigned char *’ [-Wformat=]
+    5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
+      |                         ^~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:135:25: note: in definition of macro ‘no_printk’
+  135 |                 _printk(fmt, ##__VA_ARGS__);            \
+      |                         ^~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/kern_levels.h:15:25: note: in expansion of macro ‘KERN_SOH’
+   15 | #define KERN_DEBUG      KERN_SOH "7"    /* debug-level messages */
+      |                         ^~~~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:642:19: note: in expansion of macro ‘KERN_DEBUG’
+  642 |         no_printk(KERN_DEBUG pr_fmt(fmt), ##__VA_ARGS__)
+      |                   ^~~~~~~~~~
+sc2355/pcie.c:1498:9: note: in expansion of macro ‘pr_debug’
+ 1498 |         pr_debug("%s:=0x%x %p %p\n", __func__, data, tx_mgmt, hif);
+      |         ^~~~~~~~
+sc2355/pcie.c:1528:64: error: ‘tx_start_time’ undeclared (first use in this function)
+ 1528 |                 if (!sprd_tx_free_txc_msg(tx_mgmt, pcie_addr, &tx_start_time))
+      |                                                                ^~~~~~~~~~~~~
+sc2355/pcie.c:1528:64: note: each undeclared identifier is reported only once for each function it appears in
+sc2355/pcie.c: In function ‘sc2355_pcie_push_link’:
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/kern_levels.h:5:25: warning: format ‘%lx’ expects argument of type ‘long unsigned int’, but argument 3 has type ‘unsigned char *’ [-Wformat=]
+    5 | #define KERN_SOH        "\001"          /* ASCII Start Of Header */
+      |                         ^~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:484:25: note: in definition of macro ‘printk_index_wrap’
+  484 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:555:9: note: in expansion of macro ‘printk’
+  555 |         printk(KERN_ERR pr_fmt(fmt), ##__VA_ARGS__)
+      |         ^~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/kern_levels.h:11:25: note: in expansion of macro ‘KERN_SOH’
+   11 | #define KERN_ERR        KERN_SOH "3"    /* error conditions */
+      |                         ^~~~~~~~
+/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/include/linux/printk.h:555:16: note: in expansion of macro ‘KERN_ERR’
+  555 |         printk(KERN_ERR pr_fmt(fmt), ##__VA_ARGS__)
+      |                ^~~~~~~~
+sc2355/pcie.c:1629:25: note: in expansion of macro ‘pr_err’
+ 1629 |                         pr_err
+      |                         ^~~~~~
+sc2355/pcie.c: At top level:
+sc2355/pcie.c:1854:6: warning: no previous prototype for ‘pcie_mm_fill_all_buffer’ [-Wmissing-prototypes]
+ 1854 | void pcie_mm_fill_all_buffer(struct sprd_hif *hif)
+      |      ^~~~~~~~~~~~~~~~~~~~~~~
+sc2355/pcie.c:2044:5: warning: no previous prototype for ‘pcie_init’ [-Wmissing-prototypes]
+ 2044 | int pcie_init(struct sprd_hif *hif)
+      |     ^~~~~~~~~
+sc2355/pcie.c:2101:5: warning: no previous prototype for ‘pcie_post_init’ [-Wmissing-prototypes]
+ 2101 | int pcie_post_init(struct sprd_hif *hif)
+      |     ^~~~~~~~~~~~~~
+sc2355/pcie.c:2146:6: warning: no previous prototype for ‘pcie_post_deinit’ [-Wmissing-prototypes]
+ 2146 | void pcie_post_deinit(struct sprd_hif *hif)
+      |      ^~~~~~~~~~~~~~~~
+sc2355/pcie.c:2157:6: warning: no previous prototype for ‘pcie_deinit’ [-Wmissing-prototypes]
+ 2157 | void pcie_deinit(struct sprd_hif *hif)
+      |      ^~~~~~~~~~~
+sc2355/pcie.c:2180:5: warning: no previous prototype for ‘pcie_probe’ [-Wmissing-prototypes]
+ 2180 | int pcie_probe(struct platform_device *pdev)
+      |     ^~~~~~~~~~
+sc2355/pcie.c: In function ‘sc2355_pcie_event_sta_lut’:
+sc2355/pcie.c:1716:17: warning: this statement may fall through [-Wimplicit-fallthrough=]
+ 1716 |                 sc2355_pcie_dis_flush_txlist(hif, i);
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+sc2355/pcie.c:1717:9: note: here
+ 1717 |         case ADD_LUT_INDEX:
+      |         ^~~~
+make[3]: *** [/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/scripts/Makefile.build:287: sc2355/pcie.o] Error 1
+make[3]: *** Waiting for unfinished jobs....
+sc2355/pcie_buf.c:27:6: warning: no previous prototype for ‘pcie_buf_mm_dump’ [-Wmissing-prototypes]
+   27 | void pcie_buf_mm_dump(void)
+      |      ^~~~~~~~~~~~~~~~
+make[2]: *** [/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/Makefile:2050: .] Error 2
+make[1]: *** [/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/Makefile:248: __sub-make] Error 2
+make[1]: Leaving directory '/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/mod-build/sprd_wlan_combo'
+make: *** [/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/linux-6.18.60/Makefile:248: __sub-make] Error 2
+make: Leaving directory '/home/runner/work/mu300-wlan-build/mu300-wlan-build/src/out'

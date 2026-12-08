@@ -1,0 +1,421 @@
+Using /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/out/.config as base
+Merging /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config
+Value of CONFIG_ARCH_SPRD is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_ARCH_SPRD is not set
+New value: CONFIG_ARCH_SPRD=y
+
+Value of CONFIG_NR_CPUS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: CONFIG_NR_CPUS=512
+New value: CONFIG_NR_CPUS=8
+
+Value of CONFIG_ARM64_VA_BITS_39 is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_ARM64_VA_BITS_39 is not set
+New value: CONFIG_ARM64_VA_BITS_39=y
+
+Value of CONFIG_PRINTK_TIME is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_PRINTK_TIME is not set
+New value: CONFIG_PRINTK_TIME=y
+
+Value of CONFIG_MULTIUSER is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: CONFIG_MULTIUSER=y
+New value: CONFIG_MULTIUSER=y CONFIG_MULTIUSER=y
+
+Value of CONFIG_SERIAL_SPRD is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_SERIAL_SPRD is not set
+New value: CONFIG_SERIAL_SPRD=y
+
+Value of CONFIG_BLK_DEV_INITRD is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_BLK_DEV_INITRD is not set
+New value: CONFIG_BLK_DEV_INITRD=y CONFIG_BLK_DEV_INITRD=y
+
+Value of CONFIG_DEVTMPFS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_DEVTMPFS is not set
+New value: CONFIG_DEVTMPFS=y
+
+Value of CONFIG_TMPFS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_TMPFS is not set
+New value: CONFIG_TMPFS=y CONFIG_TMPFS=y
+
+Value of CONFIG_BINFMT_ELF is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_BINFMT_ELF is not set
+New value: CONFIG_BINFMT_ELF=y
+
+Value of CONFIG_BINFMT_SCRIPT is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_BINFMT_SCRIPT is not set
+New value: CONFIG_BINFMT_SCRIPT=y
+
+Value of CONFIG_MAGIC_SYSRQ is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_MAGIC_SYSRQ is not set
+New value: CONFIG_MAGIC_SYSRQ=y
+
+Value of CONFIG_EPOLL is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: CONFIG_EPOLL=y
+New value: CONFIG_EPOLL=y CONFIG_EPOLL=y
+
+Value of CONFIG_SIGNALFD is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: CONFIG_SIGNALFD=y
+New value: CONFIG_SIGNALFD=y CONFIG_SIGNALFD=y
+
+Value of CONFIG_TIMERFD is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: CONFIG_TIMERFD=y
+New value: CONFIG_TIMERFD=y CONFIG_TIMERFD=y
+
+Value of CONFIG_EVENTFD is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: CONFIG_EVENTFD=y
+New value: CONFIG_EVENTFD=y CONFIG_EVENTFD=y
+
+Value of CONFIG_MISC_FILESYSTEMS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_MISC_FILESYSTEMS is not set
+New value: CONFIG_MISC_FILESYSTEMS=y
+
+Value of CONFIG_PANIC_TIMEOUT is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: CONFIG_PANIC_TIMEOUT=0
+New value: CONFIG_PANIC_TIMEOUT=5
+
+Value of CONFIG_CMDLINE is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: CONFIG_CMDLINE=""
+New value: CONFIG_CMDLINE="earlycon=sprd_serial,0x20210000,115200n8 console=ttyS1,115200n8 loglevel=3 log_buf_len=4M softlockup_panic=1 nmi_watchdog=panic oops=panic printk.devkmsg=on rdinit=/init panic=5 clk_ignore_unused pd_ignore_unused regulator_ignore_unused fw_devlink=permissive"
+
+Value of CONFIG_RANDOMIZE_BASE is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_RANDOMIZE_BASE is not set
+New value: CONFIG_RANDOMIZE_BASE=n
+
+Value of CONFIG_SPI is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_SPI is not set
+New value: CONFIG_SPI=y
+
+Value of CONFIG_HWSPINLOCK is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_HWSPINLOCK is not set
+New value: CONFIG_HWSPINLOCK=y
+
+Value of CONFIG_DEBUG_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_DEBUG_FS is not set
+New value: CONFIG_DEBUG_FS=y
+
+Value of CONFIG_MFD_SYSCON is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_MFD_SYSCON is not set
+New value: CONFIG_MFD_SYSCON=y
+
+Value of CONFIG_RESET_CONTROLLER is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_RESET_CONTROLLER is not set
+New value: CONFIG_RESET_CONTROLLER=y
+
+Value of CONFIG_PM is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_PM is not set
+New value: CONFIG_PM=y
+
+Value of CONFIG_REGULATOR is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_REGULATOR is not set
+New value: CONFIG_REGULATOR=y
+
+Value of CONFIG_USB_SUPPORT is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_USB_SUPPORT is not set
+New value: CONFIG_USB_SUPPORT=y
+
+Value of CONFIG_SCSI is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_SCSI is not set
+New value: CONFIG_SCSI=y
+
+Value of CONFIG_HID_SUPPORT is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_HID_SUPPORT is not set
+New value: CONFIG_HID_SUPPORT=y
+
+Value of CONFIG_VFAT_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_VFAT_FS is not set
+New value: CONFIG_VFAT_FS=y CONFIG_VFAT_FS=y
+
+Value of CONFIG_EXFAT_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_EXFAT_FS is not set
+New value: CONFIG_EXFAT_FS=y
+
+Value of CONFIG_I2C is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_I2C is not set
+New value: CONFIG_I2C=y
+
+Value of CONFIG_CONFIGFS_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_CONFIGFS_FS is not set
+New value: CONFIG_CONFIGFS_FS=y
+
+Value of CONFIG_NET is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_NET is not set
+New value: CONFIG_NET=y
+
+Value of CONFIG_EXTCON is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_EXTCON is not set
+New value: CONFIG_EXTCON=y
+
+Value of CONFIG_GPIOLIB is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_GPIOLIB is not set
+New value: CONFIG_GPIOLIB=y
+
+Value of CONFIG_PINCTRL is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_PINCTRL is not set
+New value: CONFIG_PINCTRL=y
+
+Value of CONFIG_WATCHDOG is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_WATCHDOG is not set
+New value: CONFIG_WATCHDOG=y
+
+Value of CONFIG_MMC is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_MMC is not set
+New value: CONFIG_MMC=y
+
+Value of CONFIG_PARTITION_ADVANCED is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_PARTITION_ADVANCED is not set
+New value: CONFIG_PARTITION_ADVANCED=y
+
+Value of CONFIG_BLK_DEV is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_BLK_DEV is not set
+New value: CONFIG_BLK_DEV=y
+
+Value of CONFIG_EXT4_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_EXT4_FS is not set
+New value: CONFIG_EXT4_FS=y
+
+Value of CONFIG_SYSVIPC is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_SYSVIPC is not set
+New value: CONFIG_SYSVIPC=y
+
+Value of CONFIG_CGROUPS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_CGROUPS is not set
+New value: CONFIG_CGROUPS=y
+
+Value of CONFIG_UTS_NS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_UTS_NS is not set
+New value: CONFIG_UTS_NS=y
+
+Value of CONFIG_USER_NS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_USER_NS is not set
+New value: CONFIG_USER_NS=y
+
+Value of CONFIG_PID_NS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_PID_NS is not set
+New value: CONFIG_PID_NS=y
+
+Value of CONFIG_BPF_SYSCALL is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_BPF_SYSCALL is not set
+New value: CONFIG_BPF_SYSCALL=y
+
+Value of CONFIG_SECCOMP is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_SECCOMP is not set
+New value: CONFIG_SECCOMP=y
+
+Value of CONFIG_INOTIFY_USER is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_INOTIFY_USER is not set
+New value: CONFIG_INOTIFY_USER=y
+
+Value of CONFIG_FANOTIFY is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_FANOTIFY is not set
+New value: CONFIG_FANOTIFY=y
+
+Value of CONFIG_AUTOFS_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_AUTOFS_FS is not set
+New value: CONFIG_AUTOFS_FS=y
+
+Value of CONFIG_OVERLAY_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_OVERLAY_FS is not set
+New value: CONFIG_OVERLAY_FS=y
+
+Value of CONFIG_SWAP is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_SWAP is not set
+New value: CONFIG_SWAP=y
+
+Value of CONFIG_KEYS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_KEYS is not set
+New value: CONFIG_KEYS=y
+
+Value of CONFIG_SECURITY is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_SECURITY is not set
+New value: CONFIG_SECURITY=y
+
+Value of CONFIG_RTC_CLASS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_RTC_CLASS is not set
+New value: CONFIG_RTC_CLASS=y CONFIG_RTC_CLASS=y
+
+Value of CONFIG_INPUT_EVDEV is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_INPUT_EVDEV is not set
+New value: CONFIG_INPUT_EVDEV=y
+
+Value of CONFIG_INPUT_KEYBOARD is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_INPUT_KEYBOARD is not set
+New value: CONFIG_INPUT_KEYBOARD=y
+
+Value of CONFIG_THERMAL is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_THERMAL is not set
+New value: CONFIG_THERMAL=y
+
+Value of CONFIG_NVMEM is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_NVMEM is not set
+New value: CONFIG_NVMEM=y
+
+Value of CONFIG_IIO is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_IIO is not set
+New value: CONFIG_IIO=y
+
+Value of CONFIG_CPU_FREQ is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_CPU_FREQ is not set
+New value: CONFIG_CPU_FREQ=y
+
+Value of CONFIG_SPRD_SIP_SVC is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_SPRD_SIP_SVC is not set
+New value: CONFIG_SPRD_SIP_SVC=y
+
+Value of CONFIG_CPU_IDLE is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_CPU_IDLE is not set
+New value: CONFIG_CPU_IDLE=y
+
+Value of CONFIG_SUSPEND is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_SUSPEND is not set
+New value: CONFIG_SUSPEND=y
+
+Value of CONFIG_NO_HZ_IDLE is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_NO_HZ_IDLE is not set
+New value: CONFIG_NO_HZ_IDLE=y
+
+Value of CONFIG_HIGH_RES_TIMERS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_HIGH_RES_TIMERS is not set
+New value: CONFIG_HIGH_RES_TIMERS=y
+
+Value of CONFIG_NEW_LEDS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_NEW_LEDS is not set
+New value: CONFIG_NEW_LEDS=y
+
+Value of CONFIG_ZTE_BOARD_STATE is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_ZTE_BOARD_STATE is not set
+New value: CONFIG_ZTE_BOARD_STATE=y
+
+Value of CONFIG_MODULES is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_MODULES is not set
+New value: CONFIG_MODULES=y
+
+Value of CONFIG_PCI is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_PCI is not set
+New value: CONFIG_PCI=y
+
+Value of CONFIG_VIRTIO_MENU is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_VIRTIO_MENU is not set
+New value: CONFIG_VIRTIO_MENU=y
+
+Value of CONFIG_DMABUF_HEAPS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_DMABUF_HEAPS is not set
+New value: CONFIG_DMABUF_HEAPS=y
+
+Value of CONFIG_MAILBOX is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_MAILBOX is not set
+New value: CONFIG_MAILBOX=y
+
+Value of CONFIG_SYNC_FILE is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_SYNC_FILE is not set
+New value: CONFIG_SYNC_FILE=y
+
+Value of CONFIG_PM_DEVFREQ is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_PM_DEVFREQ is not set
+New value: CONFIG_PM_DEVFREQ=y
+
+Value of CONFIG_DEBUG_KERNEL is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_DEBUG_KERNEL is not set
+New value: CONFIG_DEBUG_KERNEL=y
+
+Value of CONFIG_VIRTUALIZATION is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_VIRTUALIZATION is not set
+New value: CONFIG_VIRTUALIZATION=y
+
+Value of CONFIG_VHOST_MENU is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_VHOST_MENU is not set
+New value: CONFIG_VHOST_MENU=y
+
+Value of CONFIG_IKCONFIG is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_IKCONFIG is not set
+New value: CONFIG_IKCONFIG=y
+
+Value of CONFIG_BINFMT_MISC is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_BINFMT_MISC is not set
+New value: CONFIG_BINFMT_MISC=m
+
+Value of CONFIG_PSI is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_PSI is not set
+New value: CONFIG_PSI=y
+
+Value of CONFIG_SOUND is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_SOUND is not set
+New value: CONFIG_SOUND=y
+
+Value of CONFIG_DMADEVICES is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_DMADEVICES is not set
+New value: CONFIG_DMADEVICES=y
+
+Value of CONFIG_INPUT_MISC is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_INPUT_MISC is not set
+New value: CONFIG_INPUT_MISC=y
+
+Value of CONFIG_MD is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_MD is not set
+New value: CONFIG_MD=y
+
+Value of CONFIG_BTRFS_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_BTRFS_FS is not set
+New value: CONFIG_BTRFS_FS=m
+
+Value of CONFIG_F2FS_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_F2FS_FS is not set
+New value: CONFIG_F2FS_FS=m
+
+Value of CONFIG_XFS_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_XFS_FS is not set
+New value: CONFIG_XFS_FS=m
+
+Value of CONFIG_NTFS3_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_NTFS3_FS is not set
+New value: CONFIG_NTFS3_FS=m
+
+Value of CONFIG_FUSE_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_FUSE_FS is not set
+New value: CONFIG_FUSE_FS=m
+
+Value of CONFIG_ISO9660_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_ISO9660_FS is not set
+New value: CONFIG_ISO9660_FS=m
+
+Value of CONFIG_UDF_FS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_UDF_FS is not set
+New value: CONFIG_UDF_FS=m
+
+Value of CONFIG_VIRTIO_CONSOLE is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_VIRTIO_CONSOLE is not set
+New value: CONFIG_VIRTIO_CONSOLE=m
+
+Value of CONFIG_HW_RANDOM is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_HW_RANDOM is not set
+New value: CONFIG_HW_RANDOM=y
+
+Value of CONFIG_CHECKPOINT_RESTORE is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_CHECKPOINT_RESTORE is not set
+New value: CONFIG_CHECKPOINT_RESTORE=y
+
+Value of CONFIG_USERFAULTFD is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_USERFAULTFD is not set
+New value: CONFIG_USERFAULTFD=y
+
+Value of CONFIG_HUGETLBFS is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_HUGETLBFS is not set
+New value: CONFIG_HUGETLBFS=y
+
+Value of CONFIG_TARGET_CORE is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_TARGET_CORE is not set
+New value: CONFIG_TARGET_CORE=m
+
+Value of CONFIG_FS_ENCRYPTION is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_FS_ENCRYPTION is not set
+New value: CONFIG_FS_ENCRYPTION=y
+
+Value of CONFIG_FS_VERITY is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_FS_VERITY is not set
+New value: CONFIG_FS_VERITY=y
+
+Value of CONFIG_MEDIA_SUPPORT is redefined by fragment /home/runner/work/mu300-wlan-build/mu300-wlan-build/mu300-mainline.config:
+Previous value: # CONFIG_MEDIA_SUPPORT is not set
+New value: CONFIG_MEDIA_SUPPORT=m
+
+#
+# merged configuration written to /home/runner/work/mu300-wlan-build/mu300-wlan-build/src/out/.config (needs make)
+#
