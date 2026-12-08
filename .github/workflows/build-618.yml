@@ -27,7 +27,7 @@ env:
 
 jobs:
   build:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     timeout-minutes: 180
 
     steps:
@@ -38,24 +38,22 @@ jobs:
         run: |
           set -e
           sudo apt-get update -qq
+          # 6.18 要求 clang >= 15（scripts/Kconfig.include 硬检查），
+          # 而 5.4 只能配 clang 12。ubuntu-24.04 自带 clang 18，正好满足。
           sudo apt-get install -y --no-install-recommends \
             build-essential bc bison flex libssl-dev libelf-dev \
             python3 cpio kmod rsync lz4 xz-utils file git curl wget \
             device-tree-compiler dwarves gpgv \
-            clang-12 lld-12 llvm-12 \
+            clang lld llvm \
             gcc-aarch64-linux-gnu binutils-aarch64-linux-gnu
-          # LLVM=1 需要无版本后缀的工具名
-          for t in ar nm objcopy objdump strip ranlib readelf size; do
-            [ -x "/usr/lib/llvm-12/bin/llvm-$t" ] && \
-              sudo ln -sf "/usr/lib/llvm-12/bin/llvm-$t" "/usr/local/bin/llvm-$t"
-          done
-          sudo ln -sf /usr/lib/llvm-12/bin/clang   /usr/local/bin/clang
-          sudo ln -sf /usr/lib/llvm-12/bin/ld.lld  /usr/local/bin/ld.lld
-          sudo ln -sf /usr/lib/llvm-12/bin/clang++ /usr/local/bin/clang++ 2>/dev/null || true
-          echo "--- 版本:"
+          echo "--- 版本（必须 >= 15）:"
           clang --version | head -1
           ld.lld --version
           llvm-ar --version | head -1
+          # 硬校验，避免又跑 20 分钟才发现
+          CLANG_MAJOR=$(clang --version | sed -n 's/.*version \([0-9]*\)\..*/\1/p' | head -1)
+          echo "clang major = $CLANG_MAJOR"
+          [ "${CLANG_MAJOR:-0}" -ge 15 ] || { echo "!!! clang 版本不足 15，6.18 无法编译"; exit 1; }
 
       - name: 下载 6.18 内核源码
         run: |
