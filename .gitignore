@@ -1,7 +1,13 @@
+# 构建产物与临时目录
 src/
 *.ko
-*.log
-wcn_bsp/
-modules-6.18/
+*.o
+ci-watch.log
 fail-logs/
 fail2/
+fail618/
+fail618b/
+fail618c/
+
+# 旧 5.4 的 wcn_bsp（build.yml 用，6.18 用 modules-6.18/wcn_bsp）
+wcn_bsp/

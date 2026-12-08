@@ -101,10 +101,14 @@ jobs:
           # L50: olddefconfig
           make O="$O" ARCH=arm64 olddefconfig > /tmp/olddef.log 2>&1 || {
             echo "!!! olddefconfig 失败:"; tail -40 /tmp/olddef.log; exit 1; }
-          echo "--- kernel.release:"
-          cat "$O/include/config/kernel.release"
-          echo "--- 必须是 6.18.60:"
-          grep -E '^CONFIG_LOCALVERSION=' "$O/.config" || echo "(LOCALVERSION 空)"
+          # 注意：olddefconfig 不生成 include/config/kernel.release
+          # （那要 make prepare 或 Image 之后才有）。这里只确认配置已写出。
+          echo "--- .config 已生成:"
+          ls -la "$O/.config"
+          echo "--- 版本相关配置:"
+          grep -E '^CONFIG_LOCALVERSION' "$O/.config" || echo "(LOCALVERSION 未设置)"
+          echo "--- 确认 6.18:"
+          grep -E '^VERSION=|^PATCHLEVEL=|^SUBLEVEL=' "$SRC/linux-$KV/Makefile" | head -3
 
       - name: all-modules.py（把可用选项都编成模块）
         run: |
@@ -152,7 +156,9 @@ jobs:
         run: |
           set -e
           mkdir -p "$SRC/mod-build"
-          # 只编 wlan_combo，但它依赖 wcn_bsp 的 kinclude
+          # modules-6.18 是 upstream/modules 的副本，已经打好全部 MU300 补丁，
+          # 不需要再打 patch（build-modules.sh 里也没有 patch 步骤）。
+          # 它依赖 wcn_bsp 的 kinclude，所以两个都要拷。
           cp -r "$GITHUB_WORKSPACE/modules-6.18/wcn_bsp" "$SRC/mod-build/"
           cp -r "$GITHUB_WORKSPACE/modules-6.18/sprd_wlan_combo" "$SRC/mod-build/"
           echo "--- wcn_bsp/kinclude:"
@@ -160,22 +166,6 @@ jobs:
           echo "--- sprd_wlan_combo:"
           ls "$SRC/mod-build/sprd_wlan_combo" | head -8
 
-      - name: 打 wlan_combo 补丁
-        run: |
-          set -e
-          cd "$SRC/mod-build/sprd_wlan_combo"
-          P="$GITHUB_WORKSPACE/patches"
-          for f in "$P"/wlan_combo-*.patch; do
-            name=$(basename "$f")
-            if [ "${{ inputs.patch_reclaim }}" != "true" ]; then
-              case "$name" in
-                *txc-reclaim*) echo "--- 跳过 $name"; continue ;;
-              esac
-            fi
-            echo "--- 应用 $name"
-            patch -p1 -s -f < "$f" || { echo "!!! 失败: $f"; exit 1; }
-          done
-          echo "=== 补丁完成"
 
       - name: 编译 sprd_wlan_combo.ko（照 build-modules.sh L58）
         run: |
